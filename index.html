@@ -127,6 +127,31 @@
     /* Mobile menu */
     #mobile-menu { display: none; }
     #mobile-menu.open { display: flex; }
+
+    /* ── Touch hover simulation (mobile) ── */
+    .service-card.touched {
+      border-color: #E8560C;
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(232, 86, 12, 0.15);
+    }
+    .realisation-item.touched .overlay { opacity: 1; }
+    .realisation-item.touched img { transform: scale(1.05); }
+
+    /* ── Mobile layout tweaks ── */
+    @media (max-width: 767px) {
+      /* Overlay toujours partiellement visible sur mobile (pas de curseur) */
+      .realisation-item .overlay { opacity: 0.82; }
+
+      /* Réduire le padding vertical des sections */
+      section.py-24 { padding-top: 4rem; padding-bottom: 4rem; }
+
+      /* Touch targets min 44px */
+      .service-card { min-height: 44px; }
+      a, button { min-height: 44px; }
+
+      /* Hero : titre légèrement réduit sur très petits écrans */
+      #accueil h1 { font-size: clamp(2rem, 10vw, 3rem); }
+    }
   </style>
 </head>
 <body class="bg-dark text-text-main">
@@ -802,6 +827,17 @@
 
     </div>
   </footer>
+
+  <script>
+    // Touch hover simulation — déclenche les effets visuels au toucher sur mobile
+    ['realisation-item', 'service-card'].forEach(cls => {
+      document.querySelectorAll('.' + cls).forEach(el => {
+        el.addEventListener('touchstart', () => el.classList.add('touched'), { passive: true });
+        el.addEventListener('touchend', () => setTimeout(() => el.classList.remove('touched'), 600), { passive: true });
+        el.addEventListener('touchcancel', () => el.classList.remove('touched'), { passive: true });
+      });
+    });
+  </script>
 
 </body>
 </html>
